@@ -10,7 +10,7 @@ import os
 ///
 /// Enabled with `macos-dictation = true`. The model is picked for the chip,
 /// downloaded once to ~/Library/Application Support/Omnity/whisper and kept
-/// loaded.
+/// loaded. It is never loaded at launch: the first right-Option hold loads it.
 final class Dictation: ObservableObject {
     static let shared = Dictation()
     static let log = Logger(subsystem: "com.lincolnaleixo.omnity", category: "dictation")
@@ -52,15 +52,12 @@ final class Dictation: ObservableObject {
         (NSApp.delegate as? AppDelegate)?.ghostty.config.macosDictation ?? false
     }
 
-    /// Watches the right Option key and preloads the model.
+    /// Watches the right Option key. Does not load the model (2026-10-26).
     func install() {
         guard monitor == nil else { return }
         monitor = NSEvent.addLocalMonitorForEvents(matching: [.flagsChanged, .keyDown]) { [weak self] event in
             self?.handle(event)
             return event
-        }
-        if enabled {
-            Task { _ = try? await self.model() }
         }
     }
 
