@@ -84,6 +84,13 @@ Build host: robots-mac-server, `~/Developer/omnity`.
    tmux (viewer with filmstrip); hold right Option and dictate.
 5. `git push origin feat/remote-drop`; the release and the updates follow by themselves.
 
+Traps (2026-11-05 merge):
+
+- Upstream moves the minimum Zig (`build.zig.zon`): `brew upgrade zig` on robots-mac-server before building (0.17.x now). The release agent uses `/opt/homebrew/bin`, so it follows.
+- Upstream wraps `include/ghostty.h` in `assume_nonnull`: every Omnity pointer that can be NULL (a struct field, a return) needs `GHOSTTY_NULLABLE`, or Swift fails with "missing argument" / "cannot use optional chaining" in `SwitcherFont.swift`.
+- A merge that touches `.github/workflows` is refused from this Mac's gh token (no `workflow` scope): push with omni's token (`gh auth token` piped over ssh into `git -c http.extraHeader=...`).
+- Test classes to run after a merge: RemoteDrop, ImageViewer, WindowSwitcher, Sidebar, SessionTabs, HostStats, Dictation, BareLink.
+
 ## Not tested yet
 
 - Upload failure (network down or host off): expect a red pill with the error for 5 s,
