@@ -586,7 +586,7 @@ typedef struct {
 // c_get.FontStyleC (kind: 0 default, 1 false, 2 name)
 typedef struct {
   uint8_t kind;
-  const char* name;
+  const char* GHOSTTY_NULLABLE name;
 } ghostty_config_font_style_s;
 // c_get.BoldColorC (kind: 0 bright, 1 color)
 typedef struct {
@@ -1189,7 +1189,7 @@ GHOSTTY_API void ghostty_config_load_recursive_files(ghostty_config_t);
 GHOSTTY_API void ghostty_config_finalize(ghostty_config_t);
 GHOSTTY_API bool ghostty_config_get(ghostty_config_t, void*, const char*, uintptr_t);
 // Omnity: embedded fonts (0 JetBrains Mono variable, 1 its italic, 2 Symbols Nerd Font).
-GHOSTTY_API const uint8_t* ghostty_omnity_default_font(uint8_t, uintptr_t*);
+GHOSTTY_API const uint8_t* GHOSTTY_NULLABLE ghostty_omnity_default_font(uint8_t, uintptr_t*);
 GHOSTTY_API ghostty_input_trigger_s ghostty_config_trigger(ghostty_config_t,
                                                               const char*,
                                                               uintptr_t);
