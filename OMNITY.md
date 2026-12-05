@@ -90,6 +90,7 @@ Traps (2026-11-05 merge):
 - Upstream wraps `include/ghostty.h` in `assume_nonnull`: every Omnity pointer that can be NULL (a struct field, a return) needs `GHOSTTY_NULLABLE`, or Swift fails with "missing argument" / "cannot use optional chaining" in `SwitcherFont.swift`.
 - A merge that touches `.github/workflows` is refused from this Mac's gh token (no `workflow` scope): push with omni's token (`gh auth token` piped over ssh into `git -c http.extraHeader=...`).
 - Test classes to run after a merge: RemoteDrop, ImageViewer, WindowSwitcher, Sidebar, SessionTabs, HostStats, Dictation, BareLink.
+- The release has been silent since a failure of the last step: `omnity-build.sh` ends `Omnity Self Signing: no identity found` when macOS drops the user trust of the self-signed cert (`security find-identity -p codesigning ~/Library/Keychains/omnity-signing.keychain-db` shows CSSMERR_TP_NOT_TRUSTED; 2026-11-09 to 2026-12-05 no release). Check `grep -E 'released|no identity' ~/Library/Logs/omnity-release.log` and `gh release list` BEFORE the merge; the fix needs root: `sudo security add-trusted-cert -d -r trustRoot -p codeSign -k /Library/Keychains/System.keychain <cert.pem>` (same cert, so Macs keep their permissions).
 
 ## Not tested yet
 
