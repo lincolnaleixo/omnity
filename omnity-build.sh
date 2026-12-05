@@ -30,6 +30,9 @@ release="${OMNITY_RELEASE:-v$(date -u +%Y%m%d%H%M)-$(git rev-parse --short HEAD)
 # signature would ask for them again after every update. The identity lives
 # in its own passwordless keychain, which launchd jobs can unlock.
 keychain="$HOME/Library/Keychains/omnity-signing.keychain-db"
+# Other jobs (hallelu) reset the user keychain search list; codesign finds the identity only while this keychain is in it.
+security list-keychains -d user | tr -d '"' | grep -qF "$keychain" ||
+    security list-keychains -d user -s $(security list-keychains -d user | tr -d '"') "$keychain"
 security unlock-keychain -p "" "$keychain"
 codesign --force --deep --keychain "$keychain" --sign "Omnity Self Signing" zig-out/Omnity.app
 codesign --verify zig-out/Omnity.app
